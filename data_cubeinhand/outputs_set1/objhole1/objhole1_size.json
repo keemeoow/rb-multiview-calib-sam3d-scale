@@ -1,0 +1,70 @@
+{
+  "obj": "objhole1",
+  "mesh_source": "sam3d",
+  "mesh": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d.glb",
+  "method": "sam3d_anisotropic_silhouette + sam3d_rotation_prior",
+  "anisotropic": true,
+  "shape_ok_by_iou": true,
+  "min_iou_threshold": 0.85,
+  "w_depth": 0.0,
+  "scale_mesh_to_world": 0.1241858698312994,
+  "scale_vec": [
+    0.1191068554537253,
+    0.1256551338795221,
+    0.12796746139385232
+  ],
+  "T_world_mesh_4x4": [
+    [
+      -0.8854022090424492,
+      -0.010276947263463176,
+      0.4647120749213379,
+      -0.3582523915994641
+    ],
+    [
+      0.4646940779674448,
+      0.004219814967396585,
+      0.885461239729683,
+      0.4706340719327675
+    ],
+    [
+      -0.01106083743382566,
+      0.9999382868540363,
+      0.0010394030390317617,
+      -0.014012453765733285
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "extents_m": [
+    0.05986626256456144,
+    0.05940682357925369,
+    0.0593081081944882
+  ],
+  "extents_mm_sorted_desc": [
+    59.866262564561445,
+    59.40682357925369,
+    59.3081081944882
+  ],
+  "per_view_iou": [
+    0.9875034653359777,
+    0.9896316754578589,
+    0.9843867987385067,
+    0.9740481795078991
+  ],
+  "mean_iou": 0.9838925297600606,
+  "scaled_glb": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d_scaled.glb",
+  "rotation_prior": {
+    "source": "data_cubeinhand/pose_probe/hole1_cam2/objhole1_sam3d_pose.json",
+    "input_cam": "cam2",
+    "convention": "A_p3d_wxyz_R",
+    "n_candidates_within_tol": 21,
+    "picked_loss": 0.27296203585148704,
+    "best_loss": 0.2534012368376093,
+    "angle_to_prior_deg_final": 5.949683557991051
+  },
+  "previous_result_dir": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_prev_1127_202432"
+}

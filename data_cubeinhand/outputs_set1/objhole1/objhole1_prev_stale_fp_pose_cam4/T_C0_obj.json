@@ -1,0 +1,109 @@
+{
+  "input": {
+    "rgb": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set1/cam4_rgb.png",
+    "depth": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set1/cam4_depth.png",
+    "K": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set1/cam4_K.txt",
+    "mask": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/masks_set1/hole1/cam4_mask.png",
+    "mesh": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d_scaled.glb"
+  },
+  "cam_id": "cam4",
+  "iterations": 5,
+  "mesh_check": {
+    "aabb_center_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "extents_m": [
+      0.0601610504090786,
+      0.05985887721180916,
+      0.061259061098098755
+    ],
+    "center_offset_m": 0.0
+  },
+  "T_cam_obj_4x4": [
+    [
+      0.99365234375,
+      -0.10760498046875,
+      0.02593994140625,
+      0.062744140625
+    ],
+    [
+      0.01055908203125,
+      0.32470703125,
+      0.94580078125,
+      0.08795166015625
+    ],
+    [
+      -0.11016845703125,
+      -0.9404296875,
+      0.32373046875,
+      0.63916015625
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "yup_correction": {
+    "applied": false,
+    "vertical_axis_idx": 1,
+    "vertical_axis_name": "Y",
+    "vertical_axis_world_z": 1.0007025300127759,
+    "reason": "vertical axis already points up"
+  },
+  "T_R_C0_4x4": [
+    [
+      -0.4964562677056324,
+      -0.8369346410739504,
+      -0.23037269982836797,
+      -0.09873691354003482
+    ],
+    [
+      -0.8616571660648079,
+      0.4429444915165245,
+      0.2476834786664874,
+      0.3228930786357477
+    ],
+    [
+      -0.10525256493291872,
+      0.3214663030639221,
+      -0.9410533000683099,
+      0.5853169287572565
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_R_obj_4x4": [
+    [
+      -0.47676239062275916,
+      -0.001688069555230272,
+      -0.879030145980621,
+      -0.35074147735788286
+    ],
+    [
+      -0.8787974820248855,
+      0.0036168969327959465,
+      0.4767685983770489,
+      0.4660962545485984
+    ],
+    [
+      0.002484321285732496,
+      1.0007025300127759,
+      -0.003334790733659024,
+      0.005502667749488599
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

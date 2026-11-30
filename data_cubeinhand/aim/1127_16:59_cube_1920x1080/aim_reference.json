@@ -1,0 +1,277 @@
+{
+  "schema": "cubeinhand_aim_reference_v1",
+  "source_capture": "/home/jysim/*jiwoo/Cube_in_hand Calibration/data/zeus_i611/1127_16:59_cube_1920x1080",
+  "T_base_board": [
+    [
+      -0.012226651127424994,
+      -0.9999206662155352,
+      0.0030282465699593467,
+      -0.3617637264507284
+    ],
+    [
+      -0.9999227682755092,
+      0.012219815049046848,
+      -0.002265745883675894,
+      0.5430545755985662
+    ],
+    [
+      0.002228561520472147,
+      -0.0030557151777174307,
+      -0.9999928480335759,
+      -0.0486391091639453
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_cube": [
+    [
+      0.9998978372092858,
+      -0.01429041829195112,
+      -0.0003147844237937665,
+      0.0006918849786209519
+    ],
+    [
+      -0.014288861418237571,
+      -0.9998878243816447,
+      0.004490778630894271,
+      0.0007304478368890502
+    ],
+    [
+      -0.00037892421774846335,
+      -0.0044858219294087506,
+      -0.9999898668576871,
+      0.1654118984019295
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_cam": [
+    [
+      0.9996562918595979,
+      0.017115944665218666,
+      -0.0198580609258739,
+      -0.03451946053238635
+    ],
+    [
+      -0.017044960312024633,
+      0.9998477353830069,
+      0.00373836561003044,
+      0.03247416013245267
+    ],
+    [
+      0.019919022904752427,
+      -0.0033986008429831836,
+      0.9997958201747145,
+      0.03196705866622389
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_cam_source": "/home/jysim/*jiwoo/Cube_in_hand Calibration/results/zeus_i611/1127_16:59_cube_1920x1080/calibration.json",
+  "board": {
+    "name": "table_board_1104_id0",
+    "_comment": [
+      "1104 current physical floor-board RGB decodes marker IDs 0..37, not legacy table_board IDs 5..42.",
+      "Separate definition for NEW acquisitions. Legacy table_board.json and existing capture metadata stay unchanged.",
+      "11x7 topology checked from images; 25mm/18mm dimensions inherited from the existing printed-board specification, not newly measured."
+    ],
+    "squares_x": 11,
+    "squares_y": 7,
+    "square_length_m": 0.025,
+    "marker_length_m": 0.018,
+    "dictionary_name": "DICT_4X4_250",
+    "marker_id_start": 0,
+    "legacy_pattern": false
+  },
+  "cube_config": "/home/jysim/*jiwoo/Cube_in_hand Calibration/data/zeus_i611/1127_16:59_cube_1920x1080/targets/3d_cube_bottom.json",
+  "serials": {
+    "fixed1": "319522062138",
+    "fixed2": "912322060991",
+    "fixed3": "039422061216",
+    "gripper": "752112070297"
+  },
+  "intrinsics_dir": "/home/jysim/*jiwoo/Cube_in_hand Calibration/data/zeus_i611/1127_16:59_cube_1920x1080/intrinsics",
+  "capture_plan": "/home/jysim/*jiwoo/Cube_in_hand Calibration/configs/capture_plan.json",
+  "fit_residuals": [
+    {
+      "view": "000",
+      "cam": "fixed1",
+      "pos_mm": 4.089424646127518,
+      "rot_deg": 0.55474273522284
+    },
+    {
+      "view": "000",
+      "cam": "fixed2",
+      "pos_mm": 5.302758387525888,
+      "rot_deg": 0.1506614351221039
+    },
+    {
+      "view": "000",
+      "cam": "fixed3",
+      "pos_mm": 15.485618090295603,
+      "rot_deg": 0.44167869518933195
+    },
+    {
+      "view": "003",
+      "cam": "fixed2",
+      "pos_mm": 5.381056283790888,
+      "rot_deg": 0.1944829058345655
+    },
+    {
+      "view": "003",
+      "cam": "fixed3",
+      "pos_mm": 14.308268404643362,
+      "rot_deg": 0.534548550204034
+    },
+    {
+      "view": "004",
+      "cam": "fixed1",
+      "pos_mm": 7.459440355947981,
+      "rot_deg": 0.4544627237520131
+    },
+    {
+      "view": "004",
+      "cam": "fixed2",
+      "pos_mm": 6.1958667636241325,
+      "rot_deg": 0.09707505454650214
+    },
+    {
+      "view": "004",
+      "cam": "fixed3",
+      "pos_mm": 14.905970898915509,
+      "rot_deg": 0.18760511520794312
+    },
+    {
+      "view": "005",
+      "cam": "fixed1",
+      "pos_mm": 3.090689633965832,
+      "rot_deg": 0.2958449522614807
+    },
+    {
+      "view": "005",
+      "cam": "fixed2",
+      "pos_mm": 8.605080524769512,
+      "rot_deg": 0.28926548045134903
+    },
+    {
+      "view": "006",
+      "cam": "fixed3",
+      "pos_mm": 15.586368129512001,
+      "rot_deg": 0.6453177181234848
+    },
+    {
+      "view": "007",
+      "cam": "fixed1",
+      "pos_mm": 4.614782476170091,
+      "rot_deg": 0.3675723443127768
+    },
+    {
+      "view": "007",
+      "cam": "fixed2",
+      "pos_mm": 5.482713912084013,
+      "rot_deg": 0.2367840837012429
+    },
+    {
+      "view": "007",
+      "cam": "fixed3",
+      "pos_mm": 11.003550964027793,
+      "rot_deg": 0.20162639243127842
+    },
+    {
+      "view": "008",
+      "cam": "fixed3",
+      "pos_mm": 12.31027675696896,
+      "rot_deg": 0.3205335413225638
+    },
+    {
+      "view": "009",
+      "cam": "fixed3",
+      "pos_mm": 12.37460516291955,
+      "rot_deg": 0.260056327675792
+    },
+    {
+      "view": "010",
+      "cam": "fixed1",
+      "pos_mm": 4.587218369684418,
+      "rot_deg": 0.49494516295753305
+    },
+    {
+      "view": "010",
+      "cam": "fixed2",
+      "pos_mm": 7.661632408136424,
+      "rot_deg": 0.16990512947002587
+    },
+    {
+      "view": "011",
+      "cam": "fixed1",
+      "pos_mm": 5.755549061168356,
+      "rot_deg": 0.3799218419609789
+    },
+    {
+      "view": "011",
+      "cam": "fixed2",
+      "pos_mm": 5.384877382692416,
+      "rot_deg": 0.13451856482530983
+    },
+    {
+      "view": "011",
+      "cam": "fixed3",
+      "pos_mm": 13.19133767189169,
+      "rot_deg": 0.30134105682174805
+    },
+    {
+      "view": "012",
+      "cam": "fixed1",
+      "pos_mm": 4.503453316896844,
+      "rot_deg": 0.2938043199276419
+    },
+    {
+      "view": "012",
+      "cam": "fixed3",
+      "pos_mm": 15.543969023758242,
+      "rot_deg": 0.33571813556975183
+    },
+    {
+      "view": "013",
+      "cam": "fixed3",
+      "pos_mm": 15.041821340918329,
+      "rot_deg": 0.4212126775801807
+    },
+    {
+      "view": "014",
+      "cam": "fixed2",
+      "pos_mm": 6.972858065223425,
+      "rot_deg": 0.315571991609995
+    },
+    {
+      "view": "015",
+      "cam": "fixed1",
+      "pos_mm": 5.797082718371489,
+      "rot_deg": 0.2777268441368593
+    },
+    {
+      "view": "015",
+      "cam": "fixed2",
+      "pos_mm": 4.092283675036484,
+      "rot_deg": 0.03422254805007707
+    },
+    {
+      "view": "015",
+      "cam": "fixed3",
+      "pos_mm": 12.034677047504282,
+      "rot_deg": 0.2971150353489708
+    }
+  ]
+}

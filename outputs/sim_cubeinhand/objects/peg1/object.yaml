@@ -1,0 +1,30 @@
+id: peg1
+trial: set1
+assets:
+  mesh_glb: objects/peg1/peg1.glb
+  mesh_obj: objects/peg1/peg1.obj
+mesh_source: SAM3D (cam4) + anisotropic multi-view silhouette scale
+estimated_extents_mm_sorted_desc:
+- 80.18999857168447
+- 31.674582067624183
+- 30.092873136637763
+estimated_height_on_table_mm: 80.61762589496585
+measured:
+  shape: box
+  outer_mm:
+  - 80.0
+  - 29.0
+  - 29.0
+  height_mm: 80.0
+error_mm_sorted:
+- 0.18999857168446965
+- 2.6745820676241827
+- 1.0928731366377633
+mean_abs_error_mm: 1.3191512586488052
+silhouette_iou_mean: 0.9729542744048283
+mesh_volume_cm3: 11.36836583560523
+mesh_watertight: true
+mesh_note: SAM3D 메쉬는 속이 빈 얇은 껍데기(벽 약 1 mm) — 질량은 메쉬 부피로 계산하지 말 것
+vertex_colors: 촬영 사진 4장에서 투영 (마스크 안·카메라를 향한 면), 보인 정점 92%, 나머지는 중앙값 색
+mass_kg: null
+physics: 'peg: 동적 rigid body, convexHull 충돌 / hole: 정적, 삼각형 메쉬 충돌'

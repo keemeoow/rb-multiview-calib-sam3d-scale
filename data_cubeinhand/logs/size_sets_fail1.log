@@ -1,0 +1,87 @@
+[sam3d-gb10] env ready. python=/home/jysim/miniconda3/envs/sam3d/bin/python  nvcc=Build cuda_13.0.r13.0/compiler.36424714_0
+[sam3d-gb10] run demo:  cd third_party/sam-3d-objects && python demo.py   (needs checkpoints/hf)
+[start] set1 17:54:19
+Traceback (most recent call last):
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1321, in <module>
+    main()
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1114, in main
+    runner = Sam3DRunner(
+             ^^^^^^^^^^^^
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 566, in __init__
+    raise FileNotFoundError(f"SAM3D root not found: {self.sam3d_root}")
+FileNotFoundError: SAM3D root not found: /home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/third_party/sam-3d-objects
+Loaded cameras: ['cam1', 'cam2', 'cam3', 'cam4']
+Objects to process: ['hole1', 'peg1']
+
+=== Processing objhole1 ===
+[cam1] mask pixels after preprocess: 11200
+[cam2] mask pixels after preprocess: 21331
+[cam3] mask pixels after preprocess: 10718
+[cam4] mask pixels after preprocess: 20291
+[cam1] raw=11040, clean=2804
+[cam2] raw=21321, clean=2869
+[cam3] raw=10588, clean=2723
+[cam4] raw=20288, clean=2424
+[objhole1] multi-stage DBSCAN cleanup:
+    [DBSCAN stage 1, eps=15.0mm] 10820 -> 10526
+    [DBSCAN stage 2, eps=5.0mm] 10526 -> 10361
+[objhole1] DBSCAN total: 10820 -> 10361 points
+[objhole1] merged clean cloud: 10361 points
+[objhole1] SAM3D input: original cam4_rgb + cam4_mask
+[SAM3D] subprocess: /home/jysim/miniconda3/envs/sam3d/bin/python /home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py --image_path data_cubeinhand/outputs_set1/objhole1/objhole1_cam4_rgb.png --sam3d_mask_path data_cubeinhand/outputs_set1/objhole1/objhole1_cam4_mask.png --mesh_out data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d.glb --out_dir data_cubeinhand/outputs_set1/objhole1 --sam3d_root third_party/sam-3d-objects --sam3d_config checkpoints/hf/pipeline.yaml --sam3d_seed 42 --spconv_algo native
+Traceback (most recent call last):
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1321, in <module>
+    main()
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1249, in main
+    mesh_path = run_sam3d_subprocess(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 785, in run_sam3d_subprocess
+    subprocess.run(cmd, check=True, env=env)
+  File "/home/jysim/miniconda3/envs/sam3d/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/jysim/miniconda3/envs/sam3d/bin/python', '/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py', '--image_path', 'data_cubeinhand/outputs_set1/objhole1/objhole1_cam4_rgb.png', '--sam3d_mask_path', 'data_cubeinhand/outputs_set1/objhole1/objhole1_cam4_mask.png', '--mesh_out', 'data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d.glb', '--out_dir', 'data_cubeinhand/outputs_set1/objhole1', '--sam3d_root', 'third_party/sam-3d-objects', '--sam3d_config', 'checkpoints/hf/pipeline.yaml', '--sam3d_seed', '42', '--spconv_algo', 'native']' returned non-zero exit status 1.
+memguard: done rc=1, system used peak 25 GB
+[end] set1 rc=1 17:54:23
+[start] set2 17:54:23
+Traceback (most recent call last):
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1321, in <module>
+    main()
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1114, in main
+    runner = Sam3DRunner(
+             ^^^^^^^^^^^^
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 566, in __init__
+    raise FileNotFoundError(f"SAM3D root not found: {self.sam3d_root}")
+FileNotFoundError: SAM3D root not found: /home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/third_party/sam-3d-objects
+Loaded cameras: ['cam1', 'cam2', 'cam3', 'cam4']
+Objects to process: ['hole2', 'peg2']
+
+=== Processing objhole2 ===
+[cam1] mask pixels after preprocess: 9593
+[cam2] mask pixels after preprocess: 14104
+[cam3] mask pixels after preprocess: 9586
+[cam4] mask pixels after preprocess: 16708
+[cam1] raw=9413, clean=2167
+[cam2] raw=14098, clean=2396
+[cam3] raw=9463, clean=2124
+[cam4] raw=16570, clean=2203
+[objhole2] multi-stage DBSCAN cleanup:
+    [DBSCAN stage 1, eps=15.0mm] 8890 -> 8779
+    [DBSCAN stage 2, eps=5.0mm] 8779 -> 8772
+[objhole2] DBSCAN total: 8890 -> 8772 points
+[objhole2] merged clean cloud: 8772 points
+[objhole2] SAM3D input: original cam4_rgb + cam4_mask
+[SAM3D] subprocess: /home/jysim/miniconda3/envs/sam3d/bin/python /home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py --image_path data_cubeinhand/outputs_set2/objhole2/objhole2_cam4_rgb.png --sam3d_mask_path data_cubeinhand/outputs_set2/objhole2/objhole2_cam4_mask.png --mesh_out data_cubeinhand/outputs_set2/objhole2/objhole2_sam3d.glb --out_dir data_cubeinhand/outputs_set2/objhole2 --sam3d_root third_party/sam-3d-objects --sam3d_config checkpoints/hf/pipeline.yaml --sam3d_seed 42 --spconv_algo native
+Traceback (most recent call last):
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1321, in <module>
+    main()
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 1249, in main
+    mesh_path = run_sam3d_subprocess(
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py", line 785, in run_sam3d_subprocess
+    subprocess.run(cmd, check=True, env=env)
+  File "/home/jysim/miniconda3/envs/sam3d/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/jysim/miniconda3/envs/sam3d/bin/python', '/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/Obj_Step3_sam3d_scale.py', '--image_path', 'data_cubeinhand/outputs_set2/objhole2/objhole2_cam4_rgb.png', '--sam3d_mask_path', 'data_cubeinhand/outputs_set2/objhole2/objhole2_cam4_mask.png', '--mesh_out', 'data_cubeinhand/outputs_set2/objhole2/objhole2_sam3d.glb', '--out_dir', 'data_cubeinhand/outputs_set2/objhole2', '--sam3d_root', 'third_party/sam-3d-objects', '--sam3d_config', 'checkpoints/hf/pipeline.yaml', '--sam3d_seed', '42', '--spconv_algo', 'native']' returned non-zero exit status 1.
+memguard: done rc=1, system used peak 25 GB
+[end] set2 rc=1 17:54:27
+[all done] 17:54:27

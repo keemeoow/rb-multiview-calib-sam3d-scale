@@ -1,0 +1,51 @@
+{
+  "capture_dir": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set2",
+  "masks_dir": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/masks_set2",
+  "objects": [
+    "peg2",
+    "hole2"
+  ],
+  "num_objects": 2,
+  "events": [
+    {
+      "cam_id": 1,
+      "object": "peg2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 1,
+      "object": "hole2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 2,
+      "object": "peg2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 2,
+      "object": "hole2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 3,
+      "object": "peg2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 3,
+      "object": "hole2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 4,
+      "object": "peg2",
+      "result": "saved"
+    },
+    {
+      "cam_id": 4,
+      "object": "hole2",
+      "result": "saved"
+    }
+  ]
+}

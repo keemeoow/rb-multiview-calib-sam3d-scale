@@ -1,0 +1,79 @@
+[sam3d-gb10] env ready. python=/home/jysim/miniconda3/envs/sam3d/bin/python  nvcc=Build cuda_13.0.r13.0/compiler.36424714_0
+[sam3d-gb10] run demo:  cd third_party/sam-3d-objects && python demo.py   (needs checkpoints/hf)
+usd-core is not installed, kaolin.io.usd won't be imported
+/home/jysim/miniconda3/envs/sam3d/lib/python3.11/site-packages/torch/cuda/__init__.py:283: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  warnings.warn(
+2026-11-27 19:51:48.017 | INFO     | sam3d_objects.pipeline.inference_pipeline:set_attention_backend:17 - GPU name is NVIDIA GB10
+2026-11-27 19:51:48.023 | INFO     | sam3d_objects.model.backbone.tdfy_dit.modules.sparse:__from_env:39 - [SPARSE] Backend: spconv, Attention: sdpa
+2026-11-27 19:52:02.802 | INFO     | sam3d_objects.model.backbone.tdfy_dit.modules.attention:__from_env:30 - [ATTENTION] Using backend: sdpa
+2026-11-27 19:52:03.019 | WARNING  | sam3d_objects.data.dataset.tdfy.preprocessor:__post_init__:51 - No rgb pointmap normalizer provided, using scale + shift 
+2026-11-27 19:52:03.020 | WARNING  | sam3d_objects.data.dataset.tdfy.preprocessor:__post_init__:51 - No rgb pointmap normalizer provided, using scale + shift 
+2026-11-27 19:52:03.039 | WARNING  | sam3d_objects.data.dataset.tdfy.preprocessor:__post_init__:51 - No rgb pointmap normalizer provided, using scale + shift 
+/home/jysim/miniconda3/envs/sam3d/lib/python3.11/site-packages/moge/model/v1.py:171: UserWarning: The following deprecated/invalid arguments are ignored: {'output_mask': True, 'split_head': True}
+  warnings.warn(f"The following deprecated/invalid arguments are ignored: {deprecated_kwargs}")
+2026-11-27 19:52:06.872 | WARNING  | sam3d_objects.data.dataset.tdfy.preprocessor:__post_init__:51 - No rgb pointmap normalizer provided, using scale + shift 
+2026-11-27 19:52:06.873 | INFO     | sam3d_objects.pipeline.inference_pipeline:__init__:100 - self.device: cuda
+2026-11-27 19:52:06.873 | INFO     | sam3d_objects.pipeline.inference_pipeline:__init__:101 - CUDA_VISIBLE_DEVICES: None
+2026-11-27 19:52:06.873 | INFO     | sam3d_objects.pipeline.inference_pipeline:__init__:102 - Actually using GPU: 0
+2026-11-27 19:52:06.873 | INFO     | sam3d_objects.pipeline.inference_pipeline:init_pose_decoder:297 - Using pose decoder: ScaleShiftInvariant
+2026-11-27 19:52:06.873 | INFO     | sam3d_objects.pipeline.inference_pipeline:__init__:133 - Loading model weights...
+2026-11-27 19:52:07.213 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/ss_generator.ckpt
+2026-11-27 19:52:35.879 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/slat_generator.ckpt
+2026-11-27 19:52:45.297 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/ss_decoder.ckpt
+2026-11-27 19:52:45.365 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/slat_decoder_gs.ckpt
+2026-11-27 19:52:45.412 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/slat_decoder_gs_4.ckpt
+2026-11-27 19:52:45.573 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/slat_decoder_mesh.ckpt
+2026-11-27 19:52:45.677 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:31 - Loading DINO model: dinov2_vitl14_reg from facebookresearch/dinov2 (source: github)
+2026-11-27 19:52:46.740 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:44 - Loaded DINO model - type: <class 'dinov2.models.vision_transformer.DinoVisionTransformer'>, embed_dim: 1024, patch_size: (14, 14)
+2026-11-27 19:52:46.742 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:31 - Loading DINO model: dinov2_vitl14_reg from facebookresearch/dinov2 (source: github)
+2026-11-27 19:52:47.285 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:44 - Loaded DINO model - type: <class 'dinov2.models.vision_transformer.DinoVisionTransformer'>, embed_dim: 1024, patch_size: (14, 14)
+2026-11-27 19:52:47.300 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/ss_generator.ckpt
+2026-11-27 19:53:06.821 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:31 - Loading DINO model: dinov2_vitl14_reg from facebookresearch/dinov2 (source: github)
+2026-11-27 19:53:07.491 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:44 - Loaded DINO model - type: <class 'dinov2.models.vision_transformer.DinoVisionTransformer'>, embed_dim: 1024, patch_size: (14, 14)
+2026-11-27 19:53:07.493 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:31 - Loading DINO model: dinov2_vitl14_reg from facebookresearch/dinov2 (source: github)
+2026-11-27 19:53:08.527 | INFO     | sam3d_objects.model.backbone.dit.embedder.dino:__init__:44 - Loaded DINO model - type: <class 'dinov2.models.vision_transformer.DinoVisionTransformer'>, embed_dim: 1024, patch_size: (14, 14)
+2026-11-27 19:53:08.536 | INFO     | sam3d_objects.model.io:load_model_from_checkpoint:158 - Loading checkpoint from /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/slat_generator.ckpt
+2026-11-27 19:53:11.859 | INFO     | sam3d_objects.pipeline.inference_pipeline:override_ss_generator_cfg_config:438 - ss_generator parameters: inference_steps=25, cfg_strength=7, cfg_interval=[0, 500], rescale_t=3, cfg_strength_pm=0.0
+2026-11-27 19:53:11.860 | INFO     | sam3d_objects.pipeline.inference_pipeline:override_slat_generator_cfg_config:460 - slat_generator parameters: inference_steps=25, cfg_strength=1, cfg_interval=[0, 500], rescale_t=1
+2026-11-27 19:53:11.860 | INFO     | sam3d_objects.pipeline.inference_pipeline:__init__:198 - Loading model weights completed!
+2026-11-27 19:53:12.579 | INFO     | sam3d_objects.pipeline.inference_pipeline:sample_sparse_structure:664 - Sampling sparse structure: inference_steps=25, strength=7, interval=[0, 500], rescale_t=3, cfg_strength_pm=0.0
+2026-11-27 19:53:12.579 | INFO     | sam3d_objects.pipeline.inference_pipeline:get_condition_input:633 - Running condition embedder ...
+2026-11-27 19:53:13.173 | INFO     | sam3d_objects.pipeline.inference_pipeline:get_condition_input:637 - Condition embedder finishes!
+2026-11-27 19:53:24.346 | INFO     | sam3d_objects.pipeline.inference_pipeline:sample_sparse_structure:714 - Downsampled coords from 49333 to 10135
+2026-11-27 19:53:24.362 | INFO     | sam3d_objects.pipeline.inference_pipeline_pointmap:run:437 - Rescaling scale by 2 after downsampling
+2026-11-27 19:53:24.362 | INFO     | sam3d_objects.pipeline.inference_pipeline:sample_slat:744 - Sampling sparse latent: inference_steps=25, strength=1, interval=[0, 500], rescale_t=1
+2026-11-27 19:53:24.362 | INFO     | sam3d_objects.pipeline.inference_pipeline:get_condition_input:633 - Running condition embedder ...
+2026-11-27 19:53:24.454 | INFO     | sam3d_objects.pipeline.inference_pipeline:get_condition_input:637 - Condition embedder finishes!
+W1127 19:53:24.524000 145968 site-packages/torch/fx/_symbolic_trace.py:52] is_fx_tracing will return true for both fx.symbolic_trace and torch.export. Please use is_fx_tracing_symbolic_tracing() for specifically fx.symbolic_trace or torch.compiler.is_compiling() for specifically torch.export/compile.
+2026-11-27 19:53:30.232 | INFO     | sam3d_objects.pipeline.inference_pipeline:decode_slat:606 - Decoding sparse latent...
+2026-11-27 19:53:33.204 | INFO     | sam3d_objects.pipeline.inference_pipeline:postprocess_slat_output:540 - Postprocessing mesh with option with_mesh_postprocess False, with_texture_baking False...
+2026-11-27 19:53:33.209 | INFO     | sam3d_objects.pipeline.inference_pipeline_pointmap:run:502 - Finished!
+[SAM3D] SPCONV_ALGO=native
+[SPARSE][CONV] spconv algo: native
+[SAM3D] loading model: /home/jysim/third_party/sam-3d-objects/checkpoints/hf-download/checkpoints/pipeline.yaml
+{
+ "pointmap_axis_corr": {
+  "u_vs_x": -0.9968623629522849,
+  "v_vs_y": -0.9978201840017106
+ },
+ "pointmap_obj_extent": 0.22926394641399384,
+ "best": {
+  "glb_to_local": "I",
+  "quat_order": "wxyz",
+  "R_applied": "R",
+  "pm_to_mesh_median": 0.004330234123310274,
+  "mesh_to_pm_median": 0.025777694939376032
+ }
+}
+   {'glb_to_local': 'I', 'quat_order': 'wxyz', 'R_applied': 'R', 'pm_to_mesh_median': 0.004330234123310274, 'mesh_to_pm_median': 0.025777694939376032}
+   {'glb_to_local': 'A', 'quat_order': 'wxyz', 'R_applied': 'R', 'pm_to_mesh_median': 0.004776790776297198, 'mesh_to_pm_median': 0.02366373913551548}
+   {'glb_to_local': 'I', 'quat_order': 'xyzw', 'R_applied': 'R', 'pm_to_mesh_median': 0.005705540836247092, 'mesh_to_pm_median': 0.02834133214844615}
+   {'glb_to_local': 'A^T', 'quat_order': 'xyzw', 'R_applied': 'R', 'pm_to_mesh_median': 0.00583936440781886, 'mesh_to_pm_median': 0.028086483845423803}
+   {'glb_to_local': 'A', 'quat_order': 'wxyz', 'R_applied': 'R^T', 'pm_to_mesh_median': 0.006086178248218681, 'mesh_to_pm_median': 0.02843432438544686}
+   {'glb_to_local': 'A^T', 'quat_order': 'wxyz', 'R_applied': 'R', 'pm_to_mesh_median': 0.006196431592206304, 'mesh_to_pm_median': 0.025278846581165235}
+memguard: done rc=0, system used peak 54 GB
+[probe done] rc=0

@@ -1,0 +1,223 @@
+{
+  "schema": "cubeinhand_aim_reference_v1",
+  "source_capture": "/home/jysim/*jiwoo/Cube_in_hand Calibration/data/zeus_i611/1127_16:24_cube_1920x1080",
+  "T_base_board": [
+    [
+      -0.012463221328295977,
+      -0.9999110275067291,
+      0.004754490988438512,
+      -0.3576393472135056
+    ],
+    [
+      -0.9999205459831269,
+      0.01245407365577187,
+      -0.0019487868488008292,
+      0.5428801123368652
+    ],
+    [
+      0.0018894006794101172,
+      -0.004778401386849764,
+      -0.9999867984354887,
+      -0.04551271513768934
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_cube": [
+    [
+      0.9999117289310657,
+      -0.013240220281607101,
+      -0.0011094651782408566,
+      -0.001300182262612179
+    ],
+    [
+      -0.01323259600253717,
+      -0.9998905405133668,
+      0.006618564415462496,
+      -0.001442152574807426
+    ],
+    [
+      -0.001196974987560937,
+      -0.006603299083224028,
+      -0.9999774815925088,
+      0.16118090419977404
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_cam": [
+    [
+      0.9996662679712358,
+      0.01688516184800522,
+      -0.019551061092122398,
+      -0.03459171622742117
+    ],
+    [
+      -0.01681079502902244,
+      0.9998508393035281,
+      0.0039618574586152405,
+      0.03238744425367576
+    ],
+    [
+      0.019615041446640585,
+      -0.0036318663792683373,
+      0.9998010100493245,
+      0.03199905527587771
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_flange_cam_source": "/home/jysim/*jiwoo/Cube_In_Hand_Calibration/results/zeus_i611/1123_16:11_cube_1920x1080/with_s3_cube/calibration.json",
+  "board": {
+    "name": "table_board_1104_id0",
+    "_comment": [
+      "1104 current physical floor-board RGB decodes marker IDs 0..37, not legacy table_board IDs 5..42.",
+      "Separate definition for NEW acquisitions. Legacy table_board.json and existing capture metadata stay unchanged.",
+      "11x7 topology checked from images; 25mm/18mm dimensions inherited from the existing printed-board specification, not newly measured."
+    ],
+    "squares_x": 11,
+    "squares_y": 7,
+    "square_length_m": 0.025,
+    "marker_length_m": 0.018,
+    "dictionary_name": "DICT_4X4_250",
+    "marker_id_start": 0,
+    "legacy_pattern": false
+  },
+  "cube_config": "/home/jysim/*jiwoo/Cube_in_hand Calibration/data/zeus_i611/1127_16:24_cube_1920x1080/targets/3d_cube_bottom.json",
+  "serials": {
+    "fixed1": "319522062138",
+    "fixed2": "912322060991",
+    "fixed3": "039422061216",
+    "gripper": "752112070297"
+  },
+  "intrinsics_dir": "/home/jysim/*jiwoo/Cube_in_hand Calibration/data/zeus_i611/1127_16:24_cube_1920x1080/intrinsics",
+  "capture_plan": "/home/jysim/*jiwoo/Cube_in_hand Calibration/configs/capture_plan.json",
+  "fit_residuals": [
+    {
+      "view": "000",
+      "cam": "fixed1",
+      "pos_mm": 4.8981579991714135,
+      "rot_deg": 0.5097827919750775
+    },
+    {
+      "view": "000",
+      "cam": "fixed2",
+      "pos_mm": 3.967972299504143,
+      "rot_deg": 0.2193306069038148
+    },
+    {
+      "view": "003",
+      "cam": "fixed2",
+      "pos_mm": 3.3477267779293127,
+      "rot_deg": 0.24083910400559191
+    },
+    {
+      "view": "004",
+      "cam": "fixed1",
+      "pos_mm": 8.110650616268986,
+      "rot_deg": 0.22088818579554595
+    },
+    {
+      "view": "004",
+      "cam": "fixed2",
+      "pos_mm": 3.8727587331539812,
+      "rot_deg": 0.2019337919643245
+    },
+    {
+      "view": "005",
+      "cam": "fixed1",
+      "pos_mm": 6.665588347056702,
+      "rot_deg": 0.18690246862827106
+    },
+    {
+      "view": "005",
+      "cam": "fixed2",
+      "pos_mm": 5.6063338405070136,
+      "rot_deg": 0.0682368912699185
+    },
+    {
+      "view": "007",
+      "cam": "fixed1",
+      "pos_mm": 6.154659134878978,
+      "rot_deg": 0.23794111212549865
+    },
+    {
+      "view": "007",
+      "cam": "fixed2",
+      "pos_mm": 1.1155969665157501,
+      "rot_deg": 0.28722037081164276
+    },
+    {
+      "view": "010",
+      "cam": "fixed1",
+      "pos_mm": 7.775493467003319,
+      "rot_deg": 0.32911338560701425
+    },
+    {
+      "view": "010",
+      "cam": "fixed2",
+      "pos_mm": 5.893894954073531,
+      "rot_deg": 0.2816988897104144
+    },
+    {
+      "view": "011",
+      "cam": "fixed1",
+      "pos_mm": 7.151651032522122,
+      "rot_deg": 0.21256237716853774
+    },
+    {
+      "view": "011",
+      "cam": "fixed2",
+      "pos_mm": 2.5589971193647942,
+      "rot_deg": 0.27028449166087454
+    },
+    {
+      "view": "012",
+      "cam": "fixed1",
+      "pos_mm": 6.50153944250667,
+      "rot_deg": 0.21999886010782915
+    },
+    {
+      "view": "013",
+      "cam": "fixed1",
+      "pos_mm": 11.272109986150095,
+      "rot_deg": 0.6080964778716637
+    },
+    {
+      "view": "013",
+      "cam": "fixed2",
+      "pos_mm": 3.3569281439788603,
+      "rot_deg": 0.1765636677226496
+    },
+    {
+      "view": "014",
+      "cam": "fixed2",
+      "pos_mm": 3.8109521171791054,
+      "rot_deg": 0.14956430410465135
+    },
+    {
+      "view": "015",
+      "cam": "fixed1",
+      "pos_mm": 4.495681528720822,
+      "rot_deg": 0.20622486361108486
+    },
+    {
+      "view": "015",
+      "cam": "fixed2",
+      "pos_mm": 3.311621562147547,
+      "rot_deg": 0.25904605347951215
+    }
+  ]
+}

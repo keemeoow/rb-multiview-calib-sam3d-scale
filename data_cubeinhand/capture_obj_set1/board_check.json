@@ -1,0 +1,21 @@
+{
+  "calib_dir": "data_cubeinhand/calib/1127_16:59_cube_1920x1080",
+  "rows": [
+    {
+      "cam": 1,
+      "undist_K": null
+    },
+    {
+      "cam": 2,
+      "undist_K": null
+    },
+    {
+      "cam": 3,
+      "undist_K": null
+    },
+    {
+      "cam": 4,
+      "undist_K": null
+    }
+  ]
+}

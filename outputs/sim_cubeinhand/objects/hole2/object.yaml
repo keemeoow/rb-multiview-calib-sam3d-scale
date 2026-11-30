@@ -1,0 +1,34 @@
+id: hole2
+trial: set2
+assets:
+  mesh_glb: objects/hole2/hole2.glb
+  mesh_obj: objects/hole2/hole2.obj
+mesh_source: SAM3D (cam4) + anisotropic multi-view silhouette scale
+estimated_extents_mm_sorted_desc:
+- 52.13789467768817
+- 51.75588343044117
+- 50.27206822974894
+estimated_height_on_table_mm: 52.06917348692979
+measured:
+  shape: box_with_round_hole
+  outer_mm:
+  - 51.5
+  - 50.0
+  - 50.0
+  hole:
+    type: round
+    diameter_mm: 31.0
+error_mm_sorted:
+- 0.6378946776881733
+- 1.7558834304411732
+- 0.27206822974893896
+mean_abs_error_mm: 0.8886154459594285
+silhouette_iou_mean: 0.981292683791215
+mesh_volume_cm3: 25.04380024159887
+mesh_watertight: true
+mesh_note: SAM3D 메쉬는 속이 빈 얇은 껍데기(벽 약 1 mm) — 질량은 메쉬 부피로 계산하지 말 것
+vertex_colors: 촬영 사진 4장에서 투영 (마스크 안·카메라를 향한 면), 보인 정점 88%, 나머지는 중앙값 색
+mass_kg: null
+physics: 'peg: 동적 rigid body, convexHull 충돌 / hole: 정적, 삼각형 메쉬 충돌'
+mesh_warning: '구멍 바닥이 뚫려 있음 (실제는 막힘): 카메라가 구멍 바닥을 볼 수 없어 SAM3D 가 관통으로 추측 → peg 가 테이블까지
+  내려감 (삽입 깊이가 실제와 다름)'

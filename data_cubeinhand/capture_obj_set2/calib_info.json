@@ -1,0 +1,291 @@
+{
+  "world_frame": "robot_base",
+  "pipeline": "cubeinhand",
+  "calib_dir": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/calib/1127_16:59_cube_1920x1080",
+  "a6_cameras_sha256": "ad25e594a0ef4c6acae7d5a6d1534170d5d3f298ea5f18c3f8d94eb4571f6b27",
+  "source_calibration": "/home/jysim/*jiwoo/Cube_in_hand Calibration/results/zeus_i611/1127_16:59_cube_1920x1080/calibration.json",
+  "source_calibration_sha256": "4fe06c1d8c5799281e7d1d8409fc5b0314d69f95710e66045c154d27e183f88f",
+  "method_row": "A6KSFFP",
+  "images_undistorted": true,
+  "depth_stream_wh": [
+    1280,
+    720
+  ],
+  "fps": 6,
+  "captured_at": "2026-11-27T17:38:29+0900",
+  "cameras": [
+    {
+      "cam_id": 1,
+      "label": "fixed1",
+      "serial": "319522062138",
+      "depth_scale_m_per_unit": 0.001,
+      "K_source": "a6_refined_K (undistorted pinhole)",
+      "D_removed": [
+        0.13233149145828105,
+        -0.4076077539163016,
+        -0.000299295773074515,
+        -0.0002501519921696597,
+        0.3694888550020993
+      ],
+      "color_K_factory_live": [
+        [
+          1361.791015625,
+          0.0,
+          937.62451171875
+        ],
+        [
+          0.0,
+          1360.8406982421875,
+          558.0680541992188
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_D_factory_live": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "device": "RealSense D415",
+      "usb": "3.2",
+      "firmware": "5.17.0.10",
+      "depth_valid_ratio": 0.9209977816358025
+    },
+    {
+      "cam_id": 2,
+      "label": "fixed2",
+      "serial": "912322060991",
+      "depth_scale_m_per_unit": 0.001,
+      "K_source": "a6_refined_K (undistorted pinhole)",
+      "D_removed": [
+        0.17318913865644064,
+        -0.4920477335962267,
+        -0.0006624564003353201,
+        0.00014988398601804208,
+        0.37972307402826416
+      ],
+      "color_K_factory_live": [
+        [
+          1388.899169921875,
+          0.0,
+          969.4091186523438
+        ],
+        [
+          0.0,
+          1388.28759765625,
+          550.4002685546875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_D_factory_live": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "device": "RealSense D415",
+      "usb": "3.2",
+      "firmware": "5.17.0.10",
+      "depth_valid_ratio": 0.8783641975308641
+    },
+    {
+      "cam_id": 3,
+      "label": "fixed3",
+      "serial": "039422061216",
+      "depth_scale_m_per_unit": 0.001,
+      "K_source": "a6_refined_K (undistorted pinhole)",
+      "D_removed": [
+        0.14827756025980354,
+        -0.5158535934803338,
+        0.0011127237314427422,
+        -0.0006068964353798173,
+        0.48118758323589583
+      ],
+      "color_K_factory_live": [
+        [
+          1373.3809814453125,
+          0.0,
+          976.2703857421875
+        ],
+        [
+          0.0,
+          1369.794921875,
+          549.3193969726562
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_D_factory_live": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "device": "RealSense D415",
+      "usb": "3.2",
+      "firmware": "5.17.0.10",
+      "depth_valid_ratio": 0.9010300925925926
+    },
+    {
+      "cam_id": 4,
+      "label": "gripper",
+      "serial": "752112070297",
+      "depth_scale_m_per_unit": 0.001,
+      "K_source": "a6_refined_K (undistorted pinhole)",
+      "D_removed": [
+        0.1413507313149063,
+        -0.4560505572591393,
+        0.0009977680041386632,
+        -0.00020056292059205614,
+        0.38412228598157
+      ],
+      "color_K_factory_live": [
+        [
+          1383.8328857421875,
+          0.0,
+          974.269287109375
+        ],
+        [
+          0.0,
+          1384.1822509765625,
+          533.8703002929688
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_D_factory_live": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "device": "RealSense D435",
+      "usb": "3.2",
+      "firmware": "5.17.3.10",
+      "depth_valid_ratio": 0.9544483024691358
+    }
+  ],
+  "robot": {
+    "mode": "here",
+    "before": {
+      "timestamp": "2026-11-27T17:37:19",
+      "pose": [
+        -80.785,
+        270.964,
+        603.407,
+        -120.54699694031345,
+        4.803105196581691,
+        161.17812709467725
+      ],
+      "joints": [
+        36.479888613861384,
+        14.589959777227723,
+        -95.20010829207921,
+        3.0800587871287126,
+        -80.23027537128714,
+        -113.78001237623762
+      ],
+      "gripper": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "joint_approach_dir": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_approach_delta_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_approach_move": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "joint_approach_deadband_deg": 0.005
+    },
+    "after": {
+      "timestamp": "2026-11-27T17:38:29",
+      "pose": [
+        -80.785,
+        270.964,
+        603.407,
+        -120.54699694031345,
+        4.803105196581691,
+        161.17812709467725
+      ],
+      "joints": [
+        36.479888613861384,
+        14.589959777227723,
+        -95.20010829207921,
+        3.0800587871287126,
+        -80.23027537128714,
+        -113.78001237623762
+      ],
+      "gripper": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "joint_approach_dir": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "joint_approach_delta_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_approach_move": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "joint_approach_deadband_deg": 0.005
+    },
+    "max_joint_change_deg": 0.0,
+    "gripper_cam_valid": true
+  }
+}

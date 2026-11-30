@@ -1,0 +1,69 @@
+{
+  "obj": "objpeg2",
+  "mesh_source": "sam3d",
+  "mesh": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_sam3d.glb",
+  "method": "sam3d_anisotropic_silhouette",
+  "anisotropic": true,
+  "shape_trusted": false,
+  "shape_ok_by_iou": true,
+  "min_iou_threshold": 0.85,
+  "w_depth": 0.0,
+  "scale_mesh_to_world": 0.03692250999621364,
+  "scale_vec": [
+    0.031060936984475523,
+    0.048580947462488186,
+    0.03335747100631164
+  ],
+  "T_world_mesh_4x4": [
+    [
+      -0.8045361569500771,
+      0.0015223443148413285,
+      0.593901721354458,
+      -0.3552162186740153
+    ],
+    [
+      0.5936972448124292,
+      0.02842495898379504,
+      0.804186298819434,
+      0.2744648392632693
+    ],
+    [
+      -0.01565738362982466,
+      0.9995947699815945,
+      -0.023772718887663198,
+      -0.01996767686933967
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "extents_m": [
+    0.04596971997260514,
+    0.030379467775375972,
+    0.028985108771782973
+  ],
+  "extents_mm_sorted_desc": [
+    45.96971997260514,
+    30.37946777537597,
+    28.985108771782972
+  ],
+  "per_view_iou": [
+    0.9709132770529547,
+    0.9735440645937125,
+    0.9757379486090465,
+    0.9700925890055399
+  ],
+  "mean_iou": 0.9725719698153135,
+  "depth_rms_mm": null,
+  "cloud_obb_extents_mm_sorted_desc": [
+    69.32430881850541,
+    44.59053078899829,
+    34.54177847741724
+  ],
+  "init_cloud_points": 2620,
+  "scaled_glb": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_sam3d_scaled.glb",
+  "note": "scale \uc740 \uc2e4\ub8e8\uc5e3\uc5d0\uc11c \ub098\uc628\ub2e4 (depth/\uc810\uad70 OBB \uc544\ub2d8). SAM3D \ud615\uc0c1\uc740 \ucd94\uc815\uce58\ub77c mean_iou \uac00 \uce58\uc218 \uc2e0\ub8b0\ub3c4\ub97c \ub098\ud0c0\ub0b8\ub2e4."
+}

@@ -1,0 +1,96 @@
+{
+  "image": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_cam4_rgb.png",
+  "mask": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_cam4_mask.png",
+  "sam3d_glb": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_sam3d.glb",
+  "sam3d_gs_ply": null,
+  "seed": 42,
+  "export_key": "glb",
+  "output_summary": {
+    "output_keys": [
+      "6drotation_normalized",
+      "coords",
+      "coords_original",
+      "downsample_factor",
+      "gaussian",
+      "glb",
+      "gs",
+      "mesh",
+      "pointmap",
+      "pointmap_colors",
+      "rotation",
+      "scale",
+      "shape",
+      "translation",
+      "translation_scale"
+    ],
+    "6drotation_normalized": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "scale": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "shape": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "translation": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "translation_scale": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "coords_original": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "coords": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "downsample_factor": {
+      "type": "<class 'int'>"
+    },
+    "rotation": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "mesh": {
+      "type": "<class 'list'>"
+    },
+    "gaussian": {
+      "type": "<class 'list'>"
+    },
+    "glb": {
+      "type": "<class 'trimesh.base.Trimesh'>",
+      "vertices": 660282,
+      "faces": 1320596
+    },
+    "gs": {
+      "type": "<class 'sam3d_objects.model.backbone.tdfy_dit.representations.gaussian.gaussian_model.Gaussian'>"
+    },
+    "pointmap": {
+      "type": "<class 'torch.Tensor'>"
+    },
+    "pointmap_colors": {
+      "type": "<class 'torch.Tensor'>"
+    }
+  },
+  "translation": [
+    [
+      -0.5077121257781982,
+      -0.007226552348583937,
+      1.155846357345581
+    ]
+  ],
+  "scale": [
+    [
+      0.08730185031890869,
+      0.08730185031890869,
+      0.08730185031890869
+    ]
+  ],
+  "rotation": [
+    [
+      0.12156564742326736,
+      0.14027372002601624,
+      0.09472896158695221,
+      -0.9780447483062744
+    ]
+  ]
+}

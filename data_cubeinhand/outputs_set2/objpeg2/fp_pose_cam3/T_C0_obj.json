@@ -1,0 +1,109 @@
+{
+  "input": {
+    "rgb": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set2/cam3_rgb.png",
+    "depth": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set2/cam3_depth.png",
+    "K": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/capture_obj_set2/cam3_K.txt",
+    "mask": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/masks_set2/peg2/cam3_mask.png",
+    "mesh": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set2/objpeg2/objpeg2_sam3d_scaled.glb"
+  },
+  "cam_id": "cam3",
+  "iterations": 5,
+  "mesh_check": {
+    "aabb_center_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "extents_m": [
+      0.028942322358489037,
+      0.04621399939060211,
+      0.03133225813508034
+    ],
+    "center_offset_m": 0.0
+  },
+  "T_cam_obj_4x4": [
+    [
+      0.78857421875,
+      0.1282958984375,
+      -0.60302734375,
+      0.031036376953125
+    ],
+    [
+      0.373779296875,
+      -0.876953125,
+      0.302001953125,
+      0.061798095703125
+    ],
+    [
+      -0.489501953125,
+      -0.463134765625,
+      -0.7392578125,
+      0.77685546875
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "yup_correction": {
+    "applied": false,
+    "vertical_axis_idx": 1,
+    "vertical_axis_name": "Y",
+    "vertical_axis_world_z": 0.9997607298565089,
+    "reason": "vertical axis already points up"
+  },
+  "T_R_C0_4x4": [
+    [
+      0.9861038946424423,
+      0.07886452893602544,
+      0.14621728709939127,
+      -0.5054186388013827
+    ],
+    [
+      -0.09435867408036575,
+      -0.45850719612982005,
+      0.8836671272164456,
+      -0.3886378471911199
+    ],
+    [
+      0.13673167005782666,
+      -0.8851844650539622,
+      -0.44469417944282563,
+      0.38040763572961406
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_R_obj_4x4": [
+    [
+      0.7355203888822911,
+      -0.01036571897733037,
+      -0.6789226422875796,
+      -0.3563501697965939
+    ],
+    [
+      -0.6783460997615501,
+      -0.01927348023938374,
+      -0.734827035606807,
+      0.26658037017702046
+    ],
+    [
+      -0.005361887677727209,
+      0.9997607298565089,
+      -0.021036726797291745,
+      -0.015514528124818128
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

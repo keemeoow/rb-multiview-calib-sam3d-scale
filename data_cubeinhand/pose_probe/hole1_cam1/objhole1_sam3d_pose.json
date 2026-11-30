@@ -1,0 +1,97 @@
+{
+  "obj": "objhole1",
+  "image": "data_cubeinhand/capture_obj_set1/cam1_rgb.png",
+  "mask": "data_cubeinhand/masks_set1/hole1/cam1_mask.png",
+  "seed": 42,
+  "glb": "data_cubeinhand/pose_probe/hole1_cam1/objhole1_sam3d.glb",
+  "rotation": [
+    0.5040445923805237,
+    0.8398529887199402,
+    0.18706132471561432,
+    0.07479330897331238
+  ],
+  "translation": [
+    -0.03683143109083176,
+    -0.029394688084721565,
+    1.2452393770217896
+  ],
+  "scale": [
+    0.20218400657176971,
+    0.20218400657176971,
+    0.20218400657176971
+  ],
+  "pointmap_axis_corr": {
+    "u_vs_x": -0.9988373942435692,
+    "v_vs_y": -0.9995836423940355
+  },
+  "pointmap_obj_extent": 0.2618250250816345,
+  "convention_ranking": [
+    {
+      "glb_to_local": "A",
+      "quat_order": "wxyz",
+      "R_applied": "R",
+      "pm_to_mesh_median": 0.003185251507044631,
+      "mesh_to_pm_median": 0.015143726053162623
+    },
+    {
+      "glb_to_local": "A^T",
+      "quat_order": "wxyz",
+      "R_applied": "R",
+      "pm_to_mesh_median": 0.0032394050563819585,
+      "mesh_to_pm_median": 0.015089088558488978
+    },
+    {
+      "glb_to_local": "I",
+      "quat_order": "wxyz",
+      "R_applied": "R",
+      "pm_to_mesh_median": 0.003913709004042043,
+      "mesh_to_pm_median": 0.014589591075191565
+    },
+    {
+      "glb_to_local": "A",
+      "quat_order": "xyzw",
+      "R_applied": "R",
+      "pm_to_mesh_median": 0.0050658638101686825,
+      "mesh_to_pm_median": 0.017053803318325587
+    },
+    {
+      "glb_to_local": "A^T",
+      "quat_order": "xyzw",
+      "R_applied": "R",
+      "pm_to_mesh_median": 0.005395545692565583,
+      "mesh_to_pm_median": 0.016911593574091503
+    },
+    {
+      "glb_to_local": "A",
+      "quat_order": "xyzw",
+      "R_applied": "R^T",
+      "pm_to_mesh_median": 0.005407170488396271,
+      "mesh_to_pm_median": 0.017077334934181274
+    }
+  ],
+  "best": {
+    "glb_to_local": "A",
+    "quat_order": "wxyz",
+    "R_applied": "R",
+    "pm_to_mesh_median": 0.003185251507044631,
+    "mesh_to_pm_median": 0.015143726053162623
+  },
+  "R_cv_glb": [
+    [
+      -0.9188280411874703,
+      0.06294373193772304,
+      0.38960636203397503
+    ],
+    [
+      -0.23880970608093677,
+      -0.8746286100840274,
+      -0.4218942032121551
+    ],
+    [
+      0.3142052752726048,
+      -0.4806900051303695,
+      0.8186648666937114
+    ]
+  ],
+  "note": "R_cv_glb: glb \ucd95 \u2192 OpenCV \uc785\ub825 \uce74\uba54\ub77c. world \uc790\uc138 = R_world_cam @ R_cv_glb"
+}

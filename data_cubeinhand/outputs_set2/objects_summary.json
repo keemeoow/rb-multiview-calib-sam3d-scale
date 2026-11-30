@@ -1,0 +1,34 @@
+{
+  "hole2": {
+    "obj_tag": "objhole2",
+    "cloud_clean_ply": "data_cubeinhand/outputs_set2/objhole2/objhole2_cloud_clean.ply",
+    "sam3d_mesh": "data_cubeinhand/outputs_set2/objhole2/objhole2_sam3d.glb",
+    "sam3d_cam": "cam4",
+    "merged_clean_points": 8773,
+    "sam3d_scaled_glb": "data_cubeinhand/outputs_set2/objhole2/objhole2_sam3d_scaled.glb",
+    "extents_mm_sorted_desc": [
+      52.13789467768817,
+      51.75588343044117,
+      50.27206822974894
+    ],
+    "mean_iou": 0.981292683791215,
+    "shape_ok_by_iou": true,
+    "note": "\ud06c\uae30\ub294 --estimate_size \uc77c \ub54c\ub9cc \ucd94\uc815\ud55c\ub2e4 (SAM3D \uba54\uc2dc\uc758 \ub2e4\uc911\ubdf0 \uc2e4\ub8e8\uc5e3 \uc815\ud569, \uacbd\ub85c 1 Obj_Step3c \uc640 \ub3d9\uc77c \uc5d4\uc9c4). CAD \uac00 \uc788\uc73c\uba74 Obj_Step3c \uac00 \ub354 \uc815\ud655\ud558\ub2e4."
+  },
+  "peg2": {
+    "obj_tag": "objpeg2",
+    "cloud_clean_ply": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_cloud_clean.ply",
+    "sam3d_mesh": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_sam3d.glb",
+    "sam3d_cam": "cam4",
+    "merged_clean_points": 2620,
+    "sam3d_scaled_glb": "data_cubeinhand/outputs_set2/objpeg2/objpeg2_sam3d_scaled.glb",
+    "extents_mm_sorted_desc": [
+      45.96971997260514,
+      30.37946777537597,
+      28.985108771782972
+    ],
+    "mean_iou": 0.9725719698153135,
+    "shape_ok_by_iou": true,
+    "note": "\ud06c\uae30\ub294 --estimate_size \uc77c \ub54c\ub9cc \ucd94\uc815\ud55c\ub2e4 (SAM3D \uba54\uc2dc\uc758 \ub2e4\uc911\ubdf0 \uc2e4\ub8e8\uc5e3 \uc815\ud569, \uacbd\ub85c 1 Obj_Step3c \uc640 \ub3d9\uc77c \uc5d4\uc9c4). CAD \uac00 \uc788\uc73c\uba74 Obj_Step3c \uac00 \ub354 \uc815\ud655\ud558\ub2e4."
+  }
+}

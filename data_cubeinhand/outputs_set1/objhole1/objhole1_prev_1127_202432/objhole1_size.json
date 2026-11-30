@@ -1,0 +1,76 @@
+{
+  "obj": "objhole1",
+  "mesh_source": "sam3d",
+  "mesh": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d.glb",
+  "method": "sam3d_anisotropic_silhouette + sam3d_rotation_prior",
+  "anisotropic": true,
+  "shape_ok_by_iou": true,
+  "min_iou_threshold": 0.85,
+  "w_depth": 0.0,
+  "scale_mesh_to_world": 0.12527629918212457,
+  "scale_vec": [
+    0.1218557194839405,
+    0.12442291900238298,
+    0.12967624964211658
+  ],
+  "T_world_mesh_4x4": [
+    [
+      0.016489147351905882,
+      -0.454494641150938,
+      -0.8905968387461792,
+      -0.35820227673674215
+    ],
+    [
+      -0.008266300109762093,
+      -0.8907494619651661,
+      0.45441948053672065,
+      0.47036447653731456
+    ],
+    [
+      -0.9998298736795691,
+      -0.00013104902826518994,
+      -0.01844468823400674,
+      -0.013866581372330915
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "extents_m": [
+    0.06063521789899187,
+    0.05970164771095843,
+    0.059649244319751785
+  ],
+  "extents_mm_sorted_desc": [
+    60.635217898991876,
+    59.701647710958426,
+    59.64924431975179
+  ],
+  "per_view_iou": [
+    0.9865704464419156,
+    0.9871806466199412,
+    0.986566600794902,
+    0.9710365853658537
+  ],
+  "mean_iou": 0.9828385698056532,
+  "scaled_glb": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_sam3d_scaled.glb",
+  "rotation_prior": {
+    "source": "data_cubeinhand/pose_probe/objhole1_sam3d_pose.json",
+    "input_cam": "cam4",
+    "convention": {
+      "glb_to_local": "I",
+      "quat_order": "wxyz",
+      "R_applied": "R",
+      "pm_to_mesh_median": 0.004330234123310274,
+      "mesh_to_pm_median": 0.025777694939376032
+    },
+    "n_candidates_within_tol": 24,
+    "picked_loss": 0.2549889494191777,
+    "best_loss": 0.24653294796301783,
+    "angle_to_prior_deg_final": 4.541582982017105
+  },
+  "previous_result_dir": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set1/objhole1/objhole1_prev_1127_200905"
+}
