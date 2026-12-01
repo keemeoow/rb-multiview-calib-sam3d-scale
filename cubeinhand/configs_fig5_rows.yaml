@@ -1,0 +1,8 @@
+# A6_fig5_panel.py 행 설정 (pkg 는 저장소 기준 경로)
+# pad: 물체 상자 여백 비율, top_pad: 크롭 위 여백 (크롭 높이 비율), box: [x0,y0,x1,y1] 직접 지정
+# include_base: true 면 로봇 base 를 크롭에 포함 (기본: 물체만, base 는 가장자리 아이콘)
+# sim_view: third = 3인칭 렌더 (A6_fig5_render_third.py), 없으면 같은 카메라 시점 렌더 (A6_fig5_render.py)
+# clean_bg: 실사진 칸의 테이블 너머 배경을 단색(bg_rgb)으로, bg_tol = 테이블 색 허용 거리 (Lab)
+rows:
+  - {pkg: outputs/sim_cubeinhand, set: set1, cam: cam1, pad: 0.06, top_pad: 0.20, sim_view: third, clean_bg: true}
+  - {pkg: outputs/sim_set3, set: set3, cam: cam1, pad: 0.06, top_pad: 0.10, sim_view: third, clean_bg: true}

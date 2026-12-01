@@ -41,7 +41,7 @@ from scipy.spatial.transform import Rotation
 
 THIS = Path(__file__).resolve().parent
 REPO = THIS.parent
-sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO)); sys.path.insert(0, str(THIS))
 from _silhouette_fit import View, render_silhouette  # noqa: E402
 
 CV_TO_USD = np.diag([1.0, -1.0, -1.0, 1.0])     # OpenCV 카메라 → USD 카메라 (-Z 를 봄, +Y 위)
@@ -186,12 +186,57 @@ def vertex_colors(Vw, Nw, shots, min_facing=0.15):
     return col, float(seen.mean())
 
 
+def sam3d_input_cam(od, o, size):
+    """SAM3D 입력 카메라: 회전 합의 기록 → SAM3D report 의 입력 영상 이름(obj<o>_<cam>_rgb.png) 순."""
+    c = size.get("rotation_prior", {}).get("input_cam")
+    if c:
+        return c
+    rp = od / f"obj{o}_sam3d_report.json"
+    if rp.is_file():
+        img = Path(json.load(open(rp)).get("image", "")).name
+        if img.startswith(f"obj{o}_") and img.endswith("_rgb.png"):
+            return img[len(f"obj{o}_"):-len("_rgb.png")]
+    return "?"
+
+
 def load_mesh(p):
     m = trimesh.load(p, force="mesh")
     return np.asarray(m.vertices, float), np.asarray(m.faces, np.int64), m
 
 
 # ------------------------------------------------------------------ #
+
+def axis_dims_mm(mw):
+    """세운 축(z 에 가장 가까운 OBB 축) 높이 + 바닥 두 변 (mm)."""
+    To, ext = trimesh.bounds.oriented_bounds(mw)
+    R = np.linalg.inv(To)[:3, :3]
+    k = int(np.argmax(np.abs(R[2, :])))
+    fp = sorted([ext[j] for j in range(3) if j != k], reverse=True)
+    return [float(ext[k] * 1000), float(fp[0] * 1000), float(fp[1] * 1000)]
+
+
+def hole_info(mw):
+    """구멍 통로(가장 안쪽 단면 고리) 크기와 관통 여부. 메쉬가 2겹 껍데기라 가장 작은 안쪽 고리 = 통로."""
+    from A6_alignment_report import loops_at, widths
+    To, ext = trimesh.bounds.oriented_bounds(mw)
+    R = np.linalg.inv(To)[:3, :3]
+    k = int(np.argmax(np.abs(R[2, :])))
+    a = R[:, k] * np.sign(R[2, k]); x = R[:, (k + 1) % 3]
+    c = np.linalg.inv(To)[:3, 3]
+    res = {}
+    for f in (0.05, 0.5, 0.95):
+        L = loops_at(mw, c + a * ext[k] * (f - 0.5), a, x)
+        if not L:
+            res[f] = None; continue
+        A = [abs(cv2.contourArea(l.astype(np.float32))) for l in L]
+        inner = sorted([l for l, ar in zip(L[1:], A[1:]) if 0.08 < ar / A[0] < 0.6], key=lambda l: abs(cv2.contourArea(l.astype(np.float32))))
+        res[f] = widths(inner[0]) if inner else None
+    mid = res[0.5]
+    txt = "없음" if mid is None else (f"{mid['rect_mm'][0]:.1f} x {mid['rect_mm'][1]:.1f} mm (원 맞춤 지름 {mid['circle_diam_mm']:.1f})")
+    return {"through": bool(res[0.05] is not None and res[0.95] is not None),
+            "opening": None if mid is None else {"rect_mm": mid["rect_mm"], "circle_diam_mm": mid["circle_diam_mm"]},
+            "opening_text": txt}
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -201,6 +246,9 @@ def main():
     ap.add_argument("--pose_source", default="silhouette",
                     help="silhouette (기본: 4시점 IoU 최고) | fp_best | fp:camN")
     ap.add_argument("--out", type=Path, default=REPO / "outputs" / "sim_cubeinhand")
+    ap.add_argument("--variant", default="",
+                    help="obj<o>_<variant>_size.json 이 있는 물체는 그 메쉬(scaled_glb)·자세 사용 (예: upright = A6_upright_pose_fit.py). "
+                         "FP 후보는 원래 메쉬 기준이라 제외")
     args = ap.parse_args()
 
     measured = yaml.safe_load(open(args.measured)) if args.measured.is_file() else {}
@@ -250,7 +298,9 @@ def main():
         poses_final, scene_meshes = {}, []
         for o in objs:
             od = odir / f"obj{o}"
-            V, F, tm = load_mesh(od / f"obj{o}_sam3d_scaled.glb")
+            vj = od / f"obj{o}_{args.variant}_size.json" if args.variant else None
+            use_var = vj is not None and vj.is_file()
+            V, F, tm = load_mesh(Path(json.load(open(vj))["scaled_glb"]) if use_var else od / f"obj{o}_sam3d_scaled.glb")
             views = []
             for cid in cams:
                 m = cv2.imread(str(mdir / o / f"{cid}_mask.png"), 0)
@@ -259,9 +309,11 @@ def main():
                 cv2.imwrite(str(tdir / cid / f"mask_{o}.png"),
                             warp_to_simK(m, np.asarray(cams[cid]["K_capture"]), np.asarray(cams[cid]["K_sim"]), cv2.INTER_NEAREST))
                 views.append(View(np.asarray(cams[cid]["K_capture"]), np.asarray(cams[cid]["T_world_cam_opencv"]), m > 127))
-            size = json.load(open(od / f"obj{o}_size.json"))
+            size = json.load(open(vj if use_var else od / f"obj{o}_size.json"))
+            if use_var:
+                print(f"  {S} {o}: variant {vj.name} ({size.get('method', '')})")
             cand = {"silhouette_multiview": ortho(size["T_world_mesh_4x4"])}
-            for cid in cams:
+            for cid in ([] if use_var else cams):
                 p = od / f"fp_pose_{cid}" / "T_R_obj.json"
                 if p.is_file():
                     cand[f"fp:{cid}"] = ortho(json.load(open(p))["T_R_obj_4x4"])
@@ -299,7 +351,8 @@ def main():
                 rgb = cv2.cvtColor(cv2.imread(str(cap / f"{cid}_rgb.png")), cv2.COLOR_BGR2RGB)
                 shots.append((rgb, np.asarray(cams[cid]["K_capture"]), np.asarray(cams[cid]["T_world_cam_opencv"]), mk > 127))
             vcol, seen_frac = vertex_colors(Vw, Nw, shots)
-            scene_meshes.append((o, V, F, Tsel, o.startswith("peg"), vcol))
+            dynamic = not o.startswith("hole")          # hole = 고정 받침, 그 외 (peg·일반 물체) = 강체
+            scene_meshes.append((o, V, F, Tsel, dynamic, vcol))
 
             # 물체 자산 (세트마다 물체가 다르므로 한 번만)
             odst = out / "objects" / o
@@ -309,30 +362,52 @@ def main():
             tmc.export(odst / f"{o}.obj")
             est = sorted(size["extents_mm_sorted_desc"], reverse=True)
             meas = measured.get(o, {})
-            gt = sorted(meas.get("outer_mm", []), reverse=True)
-            err = [float(e - g) for e, g in zip(est, gt)] if gt else None
+            mw_ = trimesh.Trimesh(Vw, F, process=False)
+            dims = axis_dims_mm(mw_)                      # [높이, 바닥 큰 변, 바닥 작은 변]
+            gt = None
+            if meas.get("outer_mm"):
+                h = meas.get("height_mm", sorted(meas["outer_mm"], reverse=True)[0])
+                rest = sorted(meas["outer_mm"], reverse=True); rest.remove(h)
+                gt = [float(h)] + [float(x) for x in rest]
+            err = [float(e - g) for e, g in zip(dims, gt)] if gt else None
             obj_yaml = {
                 "id": o, "trial": S, "assets": {"mesh_glb": f"objects/{o}/{o}.glb", "mesh_obj": f"objects/{o}/{o}.obj"},
-                "mesh_source": "SAM3D (cam4) + anisotropic multi-view silhouette scale",
+                "mesh_source": ("사진 경계 직접 정합 형상 (A6_param_fit.py: 4시점 영상 경계에 치수·자세 맞춤, 형상 종류·초기값은 SAM3D)"
+                                if size.get("mesh_source") == "param_fit" else
+                                f"SAM3D ({sam3d_input_cam(od, o, size)} 입력) + 다시점 실루엣 축별 배율"
+                                + (" + 시점별 SAM3D 회전 합의" if "consensus" in size.get("method", "") else "")),
                 "estimated_extents_mm_sorted_desc": [float(x) for x in est],
+                "estimated_axis_dims_mm": {"height": dims[0], "footprint_large": dims[1], "footprint_small": dims[2]},
                 "estimated_height_on_table_mm": float(1000 * (Vw[:, 2].max() - Vw[:, 2].min())),
-                "measured": meas or None, "error_mm_sorted": err,
+                "measured": meas or None, "measured_axis_dims_mm": gt, "error_mm_axis": err,
+                "error_note": "캘리퍼는 비교용 (메쉬에 반영 안 함). 순서: 높이, 바닥 큰 변, 바닥 작은 변",
                 "mean_abs_error_mm": float(np.mean(np.abs(err))) if err else None,
                 "silhouette_iou_mean": float(size.get("mean_iou", np.mean(size.get("per_view_iou", [0])))),
                 "mesh_volume_cm3": float(tm.volume * 1e6), "mesh_watertight": bool(tm.is_watertight),
-                "mesh_note": "SAM3D 메쉬는 속이 빈 얇은 껍데기(벽 약 1 mm) — 질량은 메쉬 부피로 계산하지 말 것",
+                "mesh_note": ("속이 꽉 찬 닫힌 메쉬 (해석적 형상 → marching cubes 0.3 mm). 부피로 질량 계산 가능 (재질 밀도 필요)"
+                              if size.get("mesh_source") == "param_fit" else
+                              "SAM3D 메쉬는 속이 빈 얇은 껍데기(벽 약 1 mm) — 질량은 메쉬 부피로 계산하지 말 것"),
                 "vertex_colors": f"촬영 사진 4장에서 투영 (마스크 안·카메라를 향한 면), 보인 정점 {seen_frac*100:.0f}%, 나머지는 중앙값 색",
-                "mass_kg": None, "physics": "peg: 동적 rigid body, convexHull 충돌 / hole: 정적, 삼각형 메쉬 충돌",
+                "mass_kg": None, "physics": "동적 rigid body, convexHull 충돌" if dynamic else "정적, 삼각형 메쉬 충돌",
             }
-            if o == "hole1":
-                obj_yaml["mesh_warning"] = ("구멍 바닥이 뚫려 있음 (관통): 고정캠(cam2) 입력 SAM3D 가 관통 구멍으로 생성. 구멍 방향은 SAM3D 자세로 "
-                                            "재정합해 위를 향함 (A6_refit_rot_prior.py). 구멍 단면 약 31.8 x 31.0 mm")
-            if o == "hole2":
-                obj_yaml["mesh_warning"] = ("구멍 바닥이 뚫려 있음 (실제는 막힘): 카메라가 구멍 바닥을 볼 수 없어 SAM3D 가 관통으로 추측 "
-                                            "→ peg 가 테이블까지 내려감 (삽입 깊이가 실제와 다름)")
+            if o.startswith("hole"):
+                hi = hole_info(mw_)
+                obj_yaml["hole_opening_mm"] = hi["opening"]
+                hf = size.get("hole_floor")
+                if hf:                                    # 영상으로 추정한 깊이에 바닥 마개를 넣은 메쉬 (A6_hole_floor_from_view.py)
+                    hi["through"] = False
+                    obj_yaml["hole_depth_mm"] = float(hf["depth_mm"])
+                    obj_yaml["hole_floor"] = (f"구멍 바닥: {hf['cam']} 사진에서 추정한 깊이 {hf['depth_mm']:.1f} mm (막힌 구멍)"
+                                              if size.get("mesh_source") == "param_fit" else
+                                              f"구멍 바닥: {hf['cam']} 사진에서 추정한 깊이 {hf['depth_mm']:.1f} mm 에 바닥 마개를 넣음 "
+                                              f"(SAM3D 메쉬는 관통이었음). 마개 = 구멍 단면 상자를 메쉬에 겹쳐 넣음 (불리언 없음)")
+                obj_yaml["hole_through"] = hi["through"]
+                if hi["through"]:
+                    obj_yaml["mesh_warning"] = (f"구멍 바닥이 뚫려 있음 (실제는 막힘): 카메라가 구멍 바닥을 볼 수 없어 SAM3D 가 관통으로 추측 "
+                                                f"→ peg 가 테이블까지 내려감 (삽입 깊이가 실제와 다름). 구멍 단면(높이 중간) {hi['opening_text']}")
             yaml.safe_dump(obj_yaml, open(odst / "object.yaml", "w"), sort_keys=False, allow_unicode=True)
             manifest["objects"][o] = {"dir": f"objects/{o}", "yaml": f"objects/{o}/object.yaml", "trial": S}
-            summary_rows.append((S, o, est, gt, err, cinfo[sel]["iou_mean"], sel, spread))
+            summary_rows.append((S, o, dims, gt, err, cinfo[sel]["iou_mean"], sel, spread))
 
         # 테이블 높이 = 물체 바닥 z 평균 (추정)
         bottoms = [((T[:3, :3] @ V.T).T + T[:3, 3])[:, 2].min() for _, V, F, T, _, _ in scene_meshes]
@@ -415,7 +490,7 @@ def Xform "World"
     print(f"[OK] {out}")
     for S, o, est, gt, err, iou, sel, spread in summary_rows:
         e = "" if not err else "  err " + " / ".join(f"{x:+.2f}" for x in err)
-        print(f"  {S} {o:6s} est {' x '.join(f'{x:.1f}' for x in est)}  gt {' x '.join(f'{x:.1f}' for x in gt)}{e}"
+        print(f"  {S} {o:6s} est {' x '.join(f'{x:.1f}' for x in est)}  gt {' x '.join(f'{x:.1f}' for x in gt) if gt else '-'}{e}"
               f"  pose {sel} IoU {iou:.3f}  FP spread {spread if spread is None else round(spread, 1)} mm")
 
 

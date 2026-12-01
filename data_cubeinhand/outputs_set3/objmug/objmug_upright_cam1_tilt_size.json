@@ -1,0 +1,64 @@
+{
+  "obj": "mug",
+  "set": "set3",
+  "method": "upright multiview silhouette fit (A6_upright_pose_fit.py)",
+  "constraint": "mesh up axis = base z (yaw, xyz, horizontal/vertical scale fitted; caliper not used)",
+  "source_size_json": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set3/objmug/objmug_size.json",
+  "source_tilt_deg": 16.46252292068356,
+  "T_world_mesh_4x4": [
+    [
+      -0.037364536507581494,
+      0.9993017018956656,
+      0.0,
+      -0.3468088284852795
+    ],
+    [
+      -0.9993017018956656,
+      -0.037364536507581494,
+      0.0,
+      0.494262064759415
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.04695772827013755
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scaled_glb": "/home/jysim/*jiwoo/rb-multiview-calib-sam3d-scale/data_cubeinhand/outputs_set3/objmug/objmug_upright_cam1_tilt_scaled.glb",
+  "scale_horizontal": 1.2433086369575326,
+  "scale_vertical": 1.2143763519613233,
+  "extents_m": [
+    0.12114967283482656,
+    0.07823741409288015,
+    0.09782645374109573
+  ],
+  "extents_mm_sorted_desc": [
+    121.14967283482656,
+    97.82645374109573,
+    78.23741409288016
+  ],
+  "per_view_iou": [
+    0.8821181887950883,
+    0.8727752142386289,
+    0.9615459691586961,
+    0.8180907269083622
+  ],
+  "mean_iou": 0.8836325247751938,
+  "source_mean_iou": 0.9065534292059596,
+  "tilt_from_mesh_axis_deg": 0.0,
+  "up_axis_mesh": "-y",
+  "mesh_input": "data_cubeinhand/mv_sam3d/set3/mug/cam1/objmug_sam3d.glb",
+  "per_view_cams": [
+    "cam1",
+    "cam2",
+    "cam3",
+    "cam4"
+  ]
+}

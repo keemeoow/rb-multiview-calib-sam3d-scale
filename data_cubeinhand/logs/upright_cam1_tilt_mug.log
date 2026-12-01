@@ -1,0 +1,10 @@
+  mesh data_cubeinhand/mv_sam3d/set3/mug/cam1/objmug_sam3d.glb (cam1 입력), 면 30000, 세운 축 = 메쉬 축 2
+  up -y yaw0     0 → yaw   79.0  IoU 0.8395
+  up -y yaw0    60 → yaw  267.9  IoU 0.8852
+  up -y yaw0   120 → yaw  268.5  IoU 0.8838
+  up -y yaw0   180 → yaw  270.3  IoU 0.8832
+  up -y yaw0   240 → yaw  273.3  IoU 0.8840
+  up -y yaw0   300 → yaw  268.0  IoU 0.8846
+  tilt refine: IoU 0.8852 → 0.8852, tilt rx -0.0° ry -0.0°
+[OK] mug: IoU 0.8836 (기존 0.9065534292059596) extents [121.1  97.8  78.2] mm, yaw 267.9°, source tilt 16.5°
+memguard: done rc=0, system used peak 16 GB

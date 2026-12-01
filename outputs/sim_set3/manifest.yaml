@@ -1,0 +1,30 @@
+schema_version: 1
+generated_at: 2026-12-01T19:45:02+0900
+generated_by: cubeinhand/A6_export_sim.py
+pose_source: silhouette
+conventions:
+  length_unit: m
+  world_frame: robot_base (Zeus i611 base, Z-up)
+  quaternion_order: wxyz
+  matrix_layout: row_major, p_world = T @ p_obj
+  camera_model: opencv pinhole, K_sim (주점 중앙, fx=fy) — 왜곡 보정 + 주점 정렬된 영상
+  usd: upAxis Z, metersPerUnit 1; USD camera = OpenCV camera @ diag(1,-1,-1,1)
+  depth_png: uint16 mm
+trials:
+  set3:
+    dir: trials/set3
+    scene_usd: trials/set3/scene.usda
+    cameras: trials/set3/cameras.yaml
+    objects:
+    - mug
+    - toothbrush
+    table_top_z_m: -0.05032377280044461
+objects:
+  mug:
+    dir: objects/mug
+    yaml: objects/mug/object.yaml
+    trial: set3
+  toothbrush:
+    dir: objects/toothbrush
+    yaml: objects/toothbrush/object.yaml
+    trial: set3

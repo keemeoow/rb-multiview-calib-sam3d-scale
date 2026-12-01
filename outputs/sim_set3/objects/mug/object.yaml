@@ -1,0 +1,41 @@
+id: mug
+trial: set3
+assets:
+  mesh_glb: objects/mug/mug.glb
+  mesh_obj: objects/mug/mug.obj
+mesh_source: SAM3D (cam2 입력) + 다시점 실루엣 축별 배율
+estimated_extents_mm_sorted_desc:
+- 121.18007583033834
+- 96.17587699253689
+- 82.16901022009351
+estimated_axis_dims_mm:
+  height: 95.81883648576448
+  footprint_large: 121.14149085465614
+  footprint_small: 82.12411075323917
+estimated_height_on_table_mm: 97.44135062979106
+measured:
+  shape: mug
+  outer_mm:
+  - 112.0
+  - 82.0
+  - 95.0
+  height_mm: 95.0
+  inner_diameter_mm: 74.0
+  depth_mm: 89.0
+measured_axis_dims_mm:
+- 95.0
+- 112.0
+- 82.0
+error_mm_axis:
+- 0.8188364857644785
+- 9.14149085465614
+- 0.1241107532391652
+error_note: '캘리퍼는 비교용 (메쉬에 반영 안 함). 순서: 높이, 바닥 큰 변, 바닥 작은 변'
+mean_abs_error_mm: 3.3614793645532615
+silhouette_iou_mean: 0.9065534292059596
+mesh_volume_cm3: 76.48531230846466
+mesh_watertight: true
+mesh_note: SAM3D 메쉬는 속이 빈 얇은 껍데기(벽 약 1 mm) — 질량은 메쉬 부피로 계산하지 말 것
+vertex_colors: 촬영 사진 4장에서 투영 (마스크 안·카메라를 향한 면), 보인 정점 84%, 나머지는 중앙값 색
+mass_kg: null
+physics: 동적 rigid body, convexHull 충돌

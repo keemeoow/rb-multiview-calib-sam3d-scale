@@ -1,0 +1,41 @@
+id: toothbrush
+trial: set3
+assets:
+  mesh_glb: objects/toothbrush/toothbrush.glb
+  mesh_obj: objects/toothbrush/toothbrush.obj
+mesh_source: SAM3D (cam1 입력) + 다시점 실루엣 축별 배율
+estimated_extents_mm_sorted_desc:
+- 190.52816138783157
+- 21.791008178037938
+- 21.696431490011033
+estimated_axis_dims_mm:
+  height: 21.814469464527477
+  footprint_large: 190.53019425101692
+  footprint_small: 21.69281351750452
+estimated_height_on_table_mm: 27.21809944255079
+measured:
+  shape: toothbrush
+  outer_mm:
+  - 191.0
+  - 15.0
+  - 13.0
+  height_mm: 15.0
+  head_width_mm: 13.0
+  handle_width_mm: 13.0
+measured_axis_dims_mm:
+- 15.0
+- 191.0
+- 13.0
+error_mm_axis:
+- 6.814469464527477
+- -0.46980574898307736
+- 8.692813517504518
+error_note: '캘리퍼는 비교용 (메쉬에 반영 안 함). 순서: 높이, 바닥 큰 변, 바닥 작은 변'
+mean_abs_error_mm: 5.325696243671691
+silhouette_iou_mean: 0.8004458455183405
+mesh_volume_cm3: 13.53013387175762
+mesh_watertight: true
+mesh_note: SAM3D 메쉬는 속이 빈 얇은 껍데기(벽 약 1 mm) — 질량은 메쉬 부피로 계산하지 말 것
+vertex_colors: 촬영 사진 4장에서 투영 (마스크 안·카메라를 향한 면), 보인 정점 76%, 나머지는 중앙값 색
+mass_kg: null
+physics: 동적 rigid body, convexHull 충돌
